@@ -1,0 +1,12 @@
+# Never commit secrets or VM disks
+id_*
+!id_*.pub
+*.pem
+*.key
+*.env
+.env
+*password*
+*.vdi
+*.vbox
+*.vbox-prev
+*.iso
