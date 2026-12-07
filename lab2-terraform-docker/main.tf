@@ -185,7 +185,7 @@ resource "docker_container" "proxy" {
 
   # Quick win: checks the whole chain proxy -> app -> db.
   healthcheck {
-    test     = ["CMD-SHELL", "wget -q -O /dev/null http://localhost/healthz || exit 1"]
+    test     = ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
     interval = "15s"
     timeout  = "5s"
     retries  = 3
