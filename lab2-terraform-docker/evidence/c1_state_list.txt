@@ -1,0 +1,10 @@
+docker_container.app
+docker_container.db
+docker_container.proxy
+docker_image.app
+docker_image.nginx
+docker_image.postgres
+docker_volume.pgdata
+random_password.db
+module.networks.docker_network.backend
+module.networks.docker_network.frontend

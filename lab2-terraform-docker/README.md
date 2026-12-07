@@ -10,10 +10,10 @@ This manages **local Docker objects**, not cloud resources.
 ## Versions
 | Component | Version |
 |---|---|
-| Terraform | VERSION_TERRAFORM (`terraform version`) |
-| kreuzwerker/docker | ~> 3.0, exact version locked in `.terraform.lock.hcl` (VERSION_DOCKER_PROVIDER) |
-| hashicorp/random | ~> 3.6, locked in `.terraform.lock.hcl` (VERSION_RANDOM_PROVIDER) |
-| Docker Engine on dockerhost | VERSION_DOCKER |
+| Terraform | 1.17.3 (`terraform version`) |
+| kreuzwerker/docker | ~> 3.0, exact version locked in `.terraform.lock.hcl` (3.9.0) |
+| hashicorp/random | ~> 3.6, locked in `.terraform.lock.hcl` (3.9.1) |
+| Docker Engine on dockerhost | 29.10.1 |
 | OS of dockerhost | Ubuntu Server 24.04 LTS (linked clone of `ubuntu-base`, Lab 0) |
 | Images | `postgres:16-alpine`, `nginx:1.27-alpine`, `notes-app:local` (built from `../lab-ch4-docker/app`, base `python:3.12-slim`) |
 
@@ -90,6 +90,17 @@ Files: `versions.tf` (pinned providers), `variables.tf`, `main.tf` (volume, imag
 - Only one person may run `apply` at a time: a local state has no shared locking.
 - Before risky tests: `cp terraform.tfstate ~/tfstate-backup/` (outside the repository).
 
+## Quality (quick wins implemented)
+- Healthchecks: `pg_isready` (db), Python `urllib` on `/healthz` (app), `wget http://127.0.0.1/healthz` (proxy).
+- Memory limits (512/256/128 MB) with `memory_swap = memory`, log rotation (`json-file`, 10 MB x 3).
+- Explicit network `gateway` and `memory_swap`: without them Docker fills the values and Terraform shows drift forever.
+- After changing a healthcheck, run `terraform apply -replace=docker_container.<name>`: the provider reports an
+  in-place update but Docker cannot change the healthcheck of a running container.
+
+## Evidence
+`evidence/` holds the outputs of the run of 7 December 2026 (plan, apply, state, drift, destroy/apply,
+`evidence.sh`, `terraform graph`). They contain no secret (the password only appears as `(sensitive value)`).
+
 ## Known limits
 - `terraform destroy` deletes the volume → the notes are lost (no `prevent_destroy`, so that the
   destroy/apply reproducibility test works). Back up with `pg_dump` before.
@@ -97,3 +108,5 @@ Files: `versions.tf` (pinned providers), `variables.tf`, `main.tf` (volume, imag
   when the data directory is empty).
 - Single VM, no high availability; the Docker networks are not a real firewall.
 - Image tags are pinned, but not their digests: a re-pushed tag can change the image.
+- Drift detection is limited to what the provider reads back: a manual `docker network disconnect` is NOT
+  detected by `terraform plan` (fix: `terraform apply -replace=docker_container.app`).

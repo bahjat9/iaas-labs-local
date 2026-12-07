@@ -1,0 +1,4 @@
+NAMES         STATUS
+notes-proxy   Up 50 seconds (healthy)
+notes-app     Up 6 minutes (healthy)
+notes-db      Up 6 minutes (healthy)

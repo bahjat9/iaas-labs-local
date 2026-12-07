@@ -1,0 +1,14 @@
+containers = [
+  "notes-proxy",
+  "notes-app",
+  "notes-db",
+]
+db_password = <sensitive>
+networks = {
+  "backend" = "notes-backend"
+  "backend_internal" = true
+  "frontend" = "notes-frontend"
+}
+url = "http://192.168.56.20:8080/"
+url_local = "http://localhost:8080/"
+volume = "notes-pgdata"

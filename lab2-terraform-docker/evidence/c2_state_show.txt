@@ -1,0 +1,20 @@
+# docker_container.db:
+resource "docker_container" "db" {
+    attach                                      = false
+    bridge                                      = [90mnull[0m[0m
+    command                                     = [
+        "postgres",
+    ]
+    container_read_refresh_timeout_milliseconds = 15000
+    cpu_set                                     = [90mnull[0m[0m
+    cpu_shares                                  = 0
+    dns                                         = []
+    dns_opts                                    = []
+    dns_search                                  = []
+    domainname                                  = [90mnull[0m[0m
+    entrypoint                                  = [
+        "docker-entrypoint.sh",
+    ]
+    env                                         = (sensitive value)
+    group_add                                   = []
+    hostname                                    = "370670eb061b"

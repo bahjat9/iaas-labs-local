@@ -1,0 +1,4 @@
+NAMES         IMAGE          STATUS                    PORTS
+notes-proxy   65645c7bb6a0   Up 13 seconds             0.0.0.0:8080->80/tcp
+notes-app     03784b8fbad8   Up 17 seconds             5000/tcp
+notes-db      f2f98726820d   Up 32 seconds (healthy)   5432/tcp

@@ -1,0 +1,110 @@
+random_password.db: Refreshing state... [id=none]
+module.networks.docker_network.backend: Refreshing state... [id=904ff54cf74bd7f7da924e7ad92af84a43c7b212d0ec699d3e911df18864f86c]
+docker_image.nginx: Refreshing state... [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_volume.pgdata: Refreshing state... [id=notes-pgdata]
+docker_image.postgres: Refreshing state... [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine]
+module.networks.docker_network.frontend: Refreshing state... [id=da67d21d7938c94dac85c80ab7151a7d0f5c45a75ce53fcc925746fbb9e90bf2]
+docker_image.app: Refreshing state... [id=sha256:03784b8fbad8cdb40df624d89022b20f0bcf193488698b571c2dc2b7f7dedd85notes-app:local]
+docker_container.db: Refreshing state... [id=370670eb061b1795235a770120850bcc46a4ba80567902049201e689bc2b4ff0]
+docker_container.app: Refreshing state... [id=6d85bd4da6f4efd46d050237f121d008f31ad39da665ad6c60587c284f7d8371]
+docker_container.proxy: Refreshing state... [id=e887e16be11174f4449cb9518b6d19994bf9ddb4e4546cd1211ad7d0bdcaa31e]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.proxy will be created
+  + resource "docker_container" "proxy" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 128
+      + memory_reservation                          = 0
+      + memory_swap                                 = 128
+      + must_run                                    = true
+      + name                                        = "notes-proxy"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "notes"
+        }
+      + labels {
+          + label = "role"
+          + value = "proxy"
+        }
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = "notes-frontend"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8080
+          + internal = 80
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+
+      + upload {
+          + content        = <<-EOT
+                # Rendered by templatefile(): app and 5000 come from Terraform.
+                server {
+                    listen 80;
+                    server_name _;
+                
+                    location / {
+                        proxy_pass http://app:5000;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Real-IP $remote_addr;
+                    }
+                }
+            EOT
+          + executable     = false
+          + file           = "/etc/nginx/conf.d/default.conf"
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

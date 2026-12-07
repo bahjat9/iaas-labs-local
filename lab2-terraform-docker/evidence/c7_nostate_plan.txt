@@ -1,0 +1,404 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.app will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (sensitive value)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + memory_swap                                 = 256
+      + must_run                                    = true
+      + name                                        = "notes-app"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "notes"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app",
+            ]
+          + name         = "notes-frontend"
+            # (3 unchanged attributes hidden)
+        }
+      + networks_advanced {
+          + aliases      = []
+          + name         = "notes-backend"
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.db will be created
+  + resource "docker_container" "db" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (sensitive value)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 512
+      + memory_reservation                          = 0
+      + memory_swap                                 = 512
+      + must_run                                    = true
+      + name                                        = "notes-db"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "10s"
+          + retries        = 5
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD-SHELL",
+              + "pg_isready -U notes -d notes",
+            ]
+          + timeout        = "5s"
+        }
+
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "notes"
+        }
+      + labels {
+          + label = "role"
+          + value = "db"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "db",
+            ]
+          + name         = "notes-backend"
+            # (3 unchanged attributes hidden)
+        }
+
+      + volumes {
+          + container_path = "/var/lib/postgresql/data"
+          + volume_name    = "notes-pgdata"
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.proxy will be created
+  + resource "docker_container" "proxy" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 128
+      + memory_reservation                          = 0
+      + memory_swap                                 = 128
+      + must_run                                    = true
+      + name                                        = "notes-proxy"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "notes"
+        }
+      + labels {
+          + label = "role"
+          + value = "proxy"
+        }
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = "notes-frontend"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8080
+          + internal = 80
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+
+      + upload {
+          + content        = <<-EOT
+                # Rendered by templatefile(): app and 5000 come from Terraform.
+                server {
+                    listen 80;
+                    server_name _;
+                
+                    location / {
+                        proxy_pass http://app:5000;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Real-IP $remote_addr;
+                    }
+                }
+            EOT
+          + executable     = false
+          + file           = "/etc/nginx/conf.d/default.conf"
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.app will be created
+  + resource "docker_image" "app" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "notes-app:local"
+      + repo_digest  = (known after apply)
+      + triggers     = {
+          + "src_sha1" = "2680f72d470957828cfbdecde0eb18e118eb5cd5"
+        }
+
+      + build {
+          + additional_contexts = []
+          + cache_from          = []
+          + cache_to            = []
+          + context             = "./../lab-ch4-docker/app"
+          + dockerfile          = "Dockerfile"
+          + extra_hosts         = []
+          + label               = {
+              + "managed_by" = "terraform"
+              + "project"    = "notes"
+            }
+          + remove              = true
+          + security_opt        = []
+          + tag                 = []
+            # (13 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.nginx will be created
+  + resource "docker_image" "nginx" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "nginx:1.27-alpine"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_image.postgres will be created
+  + resource "docker_image" "postgres" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "postgres:16-alpine"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_volume.pgdata will be created
+  + resource "docker_volume" "pgdata" {
+      + driver     = (known after apply)
+      + id         = (known after apply)
+      + mountpoint = (known after apply)
+      + name       = "notes-pgdata"
+
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "notes"
+        }
+    }
+
+  # random_password.db will be created
+  + resource "random_password" "db" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 24
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # module.networks.docker_network.backend will be created
+  + resource "docker_network" "backend" {
+      + driver      = "bridge"
+      + id          = (known after apply)
+      + internal    = true
+      + ipam_driver = "default"
+      + name        = "notes-backend"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config {
+          + gateway  = "172.30.2.1"
+          + subnet   = "172.30.2.0/24"
+            # (1 unchanged attribute hidden)
+        }
+
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "notes"
+        }
+      + labels {
+          + label = "tier"
+          + value = "backend"
+        }
+    }
+
+  # module.networks.docker_network.frontend will be created
+  + resource "docker_network" "frontend" {
+      + driver      = "bridge"
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "notes-frontend"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config {
+          + gateway  = "172.30.1.1"
+          + subnet   = "172.30.1.0/24"
+            # (1 unchanged attribute hidden)
+        }
+
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "notes"
+        }
+      + labels {
+          + label = "tier"
+          + value = "frontend"
+        }
+    }
+
+Plan: 10 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + containers  = [
+      + "notes-proxy",
+      + "notes-app",
+      + "notes-db",
+    ]
+  + db_password = (sensitive value)
+  + networks    = {
+      + backend          = "notes-backend"
+      + backend_internal = true
+      + frontend         = "notes-frontend"
+    }
+  + url         = "http://192.168.56.20:8080/"
+  + url_local   = "http://localhost:8080/"
+  + volume      = "notes-pgdata"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

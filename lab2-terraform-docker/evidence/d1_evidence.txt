@@ -1,0 +1,26 @@
+
+===== Containers with label project=notes =====
+NAMES         IMAGE          STATUS                    PORTS
+notes-proxy   65645c7bb6a0   Up 22 seconds             0.0.0.0:8080->80/tcp
+notes-app     03784b8fbad8   Up 27 seconds             5000/tcp
+notes-db      f2f98726820d   Up 16 minutes (healthy)   5432/tcp
+
+===== Networks =====
+notes-backend  internal=true  subnet=172.30.2.0/24
+notes-frontend  internal=false  subnet=172.30.1.0/24
+
+===== Volumes =====
+DRIVER    VOLUME NAME
+local     notes-pgdata
+
+===== DB without Internet (must FAIL) =====
+no Internet (expected)
+
+===== Health through the proxy =====
+{"status": "ok", "db": "up"}
+
+===== Password occurrences in state =====
+1
+
+===== Git must ignore the state =====
+lab2-terraform-docker/.gitignore:3:*.tfstate	terraform.tfstate

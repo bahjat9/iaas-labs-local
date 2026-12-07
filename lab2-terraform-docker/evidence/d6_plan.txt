@@ -1,0 +1,15 @@
+random_password.db: Refreshing state... [id=none]
+module.networks.docker_network.frontend: Refreshing state... [id=005de2ae6c449b89bcbc1cea79c429fa9424ea833124356fc8cdb4d2850dfa1b]
+module.networks.docker_network.backend: Refreshing state... [id=61b6f30588173d0c40491d0e53d8f0c79c7fd1ec5bb181b523c7f90d5b6ec3d2]
+docker_image.nginx: Refreshing state... [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_volume.pgdata: Refreshing state... [id=notes-pgdata]
+docker_image.app: Refreshing state... [id=sha256:03784b8fbad8cdb40df624d89022b20f0bcf193488698b571c2dc2b7f7dedd85notes-app:local]
+docker_image.postgres: Refreshing state... [id=sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6dpostgres:16-alpine]
+docker_container.db: Refreshing state... [id=f9f61c0d89d01367f0666f0eccc0453f17ca500b2c9470b8b3882ce3458ac352]
+docker_container.app: Refreshing state... [id=924fceba0f8e917eb4d6290b5b32976f52dccc9be151e2bdd1d41ff48e3d9d41]
+docker_container.proxy: Refreshing state... [id=ab81b34febe17cf8a976b2670c4dbce55addd4c7d0d07636ea8db168ab7e866d]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
