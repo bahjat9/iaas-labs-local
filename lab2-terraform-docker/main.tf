@@ -98,6 +98,13 @@ resource "docker_container" "db" {
   memory      = 512
   memory_swap = 512
 
+  # Quick win: log rotation, so container logs cannot fill the VM disk.
+  log_driver = "json-file"
+  log_opts = {
+    max-size = "10m"
+    max-file = "3"
+  }
+
   dynamic "labels" {
     for_each = merge(local.labels, { role = "db" })
     content {
@@ -130,9 +137,24 @@ resource "docker_container" "app" {
     name = module.networks.backend_name
   }
 
+  # Quick win: Docker marks the app unhealthy if /healthz fails (no curl in python:slim).
+  healthcheck {
+    test     = ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:${local.app_port}/healthz', timeout=3)"]
+    interval = "15s"
+    timeout  = "5s"
+    retries  = 3
+  }
+
   # memory_swap = memory: no extra swap. Without it Docker sets 2 x memory and Terraform sees drift.
   memory      = 256
   memory_swap = 256
+
+  # Quick win: log rotation, so container logs cannot fill the VM disk.
+  log_driver = "json-file"
+  log_opts = {
+    max-size = "10m"
+    max-file = "3"
+  }
 
   dynamic "labels" {
     for_each = merge(local.labels, { role = "app" })
@@ -161,6 +183,14 @@ resource "docker_container" "proxy" {
     name = module.networks.frontend_name
   }
 
+  # Quick win: checks the whole chain proxy -> app -> db.
+  healthcheck {
+    test     = ["CMD-SHELL", "wget -q -O /dev/null http://localhost/healthz || exit 1"]
+    interval = "15s"
+    timeout  = "5s"
+    retries  = 3
+  }
+
   # Nginx configuration rendered by Terraform and copied into the container.
   upload {
     file = "/etc/nginx/conf.d/default.conf"
@@ -173,6 +203,13 @@ resource "docker_container" "proxy" {
   # memory_swap = memory: no extra swap. Without it Docker sets 2 x memory and Terraform sees drift.
   memory      = 128
   memory_swap = 128
+
+  # Quick win: log rotation, so container logs cannot fill the VM disk.
+  log_driver = "json-file"
+  log_opts = {
+    max-size = "10m"
+    max-file = "3"
+  }
 
   dynamic "labels" {
     for_each = merge(local.labels, { role = "proxy" })
