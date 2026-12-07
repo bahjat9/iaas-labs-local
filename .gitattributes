@@ -5,3 +5,9 @@
 *.example       text eol=lf
 *.md            text eol=lf
 *.txt           text eol=lf
+*.tf            text eol=lf
+*.tftpl         text eol=lf
+*.hcl           text eol=lf
+*.py            text eol=lf
+Dockerfile      text eol=lf
+*.yml           text eol=lf
