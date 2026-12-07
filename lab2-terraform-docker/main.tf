@@ -94,7 +94,9 @@ resource "docker_container" "db" {
     retries  = 5
   }
 
-  memory = 512
+  # memory_swap = memory: no extra swap. Without it Docker sets 2 x memory and Terraform sees drift.
+  memory      = 512
+  memory_swap = 512
 
   dynamic "labels" {
     for_each = merge(local.labels, { role = "db" })
@@ -128,7 +130,9 @@ resource "docker_container" "app" {
     name = module.networks.backend_name
   }
 
-  memory = 256
+  # memory_swap = memory: no extra swap. Without it Docker sets 2 x memory and Terraform sees drift.
+  memory      = 256
+  memory_swap = 256
 
   dynamic "labels" {
     for_each = merge(local.labels, { role = "app" })
@@ -166,7 +170,9 @@ resource "docker_container" "proxy" {
     })
   }
 
-  memory = 128
+  # memory_swap = memory: no extra swap. Without it Docker sets 2 x memory and Terraform sees drift.
+  memory      = 128
+  memory_swap = 128
 
   dynamic "labels" {
     for_each = merge(local.labels, { role = "proxy" })
