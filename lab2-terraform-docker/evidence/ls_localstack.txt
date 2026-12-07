@@ -1,0 +1,27 @@
+# LocalStack (optional part d-d) — run of 7 December 2026 on dockerhost
+# Token exported with `read -s` (never written to a file), unset after the run.
+
+$ docker compose -f compose.localstack.yaml up -d
+ ✔ Image localstack/localstack:latest         Pulled
+ ✔ Container localstack-optional-localstack-1 Started
+
+$ curl -s localhost:4566/_localstack/health      (extract)
+{"features": {"persistence": "disabled"}, "services": { ... "s3": "available", ... all other services "disabled" ... },
+ "edition": "pro", "version": "2026.11.2"}
+
+$ terraform init
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Terraform has been successfully initialized!
+
+$ terraform apply -auto-approve
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+Outputs:
+bucket = "notes-demo-bucket"
+
+$ docker compose -f compose.localstack.yaml exec localstack awslocal s3 ls
+2026-12-07 21:13:30 notes-demo-bucket
+
+$ terraform destroy -auto-approve
+Destroy complete! Resources: 1 destroyed.
+
+$ docker compose -f compose.localstack.yaml down ; unset LOCALSTACK_AUTH_TOKEN

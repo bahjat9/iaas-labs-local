@@ -101,6 +101,19 @@ Files: `versions.tf` (pinned providers), `variables.tf`, `main.tf` (volume, imag
 `evidence/` holds the outputs of the run of 7 December 2026 (plan, apply, state, drift, destroy/apply,
 `evidence.sh`, `terraform graph`). They contain no secret (the password only appears as `(sensitive value)`).
 
+## LocalStack (optional, part d-d)
+Emulates **only S3** locally with the real `hashicorp/aws` provider (v5.100.0) and fake keys `test/test`.
+```bash
+cd localstack-optional
+read -s -p "Token: " LOCALSTACK_AUTH_TOKEN; export LOCALSTACK_AUTH_TOKEN   # never in a file or in Git
+docker compose -f compose.localstack.yaml up -d
+terraform init && terraform apply                                       # bucket notes-demo-bucket
+docker compose -f compose.localstack.yaml exec localstack awslocal s3 ls
+terraform destroy && docker compose -f compose.localstack.yaml down && unset LOCALSTACK_AUTH_TOKEN
+```
+Result: `evidence/ls_localstack.txt`. This proves the AWS provider code is valid against an S3 API emulator,
+**not** that it works on real AWS (no IAM enforcement, no real network or billing).
+
 ## Known limits
 - `terraform destroy` deletes the volume → the notes are lost (no `prevent_destroy`, so that the
   destroy/apply reproducibility test works). Back up with `pg_dump` before.
